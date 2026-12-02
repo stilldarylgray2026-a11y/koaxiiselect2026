@@ -39,7 +39,7 @@ if ("IntersectionObserver" in window && !reducedMotion) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
-const deadline = new Date("2026-11-27T23:59:59-06:00");
+const deadline = new Date("2026-12-04T12:00:00-06:00");
 
 const renderCountdown = () => {
   if (!countdown) return;
@@ -59,8 +59,26 @@ const renderCountdown = () => {
   }
 };
 
+const updateRsvpAvailability = () => {
+  if (Date.now() < deadline.getTime()) return;
+
+  if (submitRsvp) {
+    submitRsvp.disabled = true;
+    submitRsvp.textContent = "RSVP Closed";
+  }
+
+  if (formStatus && rsvpSuccess?.hidden !== false) {
+    formStatus.textContent = "The RSVP window closed at 12:00 PM CST on December 4, 2026.";
+    formStatus.classList.remove("is-error");
+  }
+};
+
 renderCountdown();
-setInterval(renderCountdown, 60000);
+updateRsvpAvailability();
+setInterval(() => {
+  renderCountdown();
+  updateRsvpAvailability();
+}, 1000);
 
 const setGuestVisibility = () => {
   if (!guestField || !guestName) return;
@@ -113,6 +131,11 @@ if (rsvpForm) {
   rsvpForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    if (Date.now() >= deadline.getTime()) {
+      updateRsvpAvailability();
+      return;
+    }
+
     const endpoint = rsvpForm.dataset.endpoint;
     const submitLabel = submitRsvp?.textContent;
 
@@ -151,6 +174,7 @@ if (rsvpForm) {
         submitRsvp.disabled = false;
         submitRsvp.textContent = submitLabel;
       }
+      updateRsvpAvailability();
     }
   });
 }
