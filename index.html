@@ -12,10 +12,19 @@
   <title>The Royal Soirée | December 5, 2026</title>
   <link rel="icon" type="image/jpeg" href="assets/royal-soiree-invitation.jpg">
   <link rel="preload" href="assets/royal-soiree-backdrop.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
+  <div class="rsvp-closed-overlay" data-rsvp-closed-overlay role="dialog" aria-modal="true" aria-labelledby="rsvp-closed-title" aria-describedby="rsvp-closed-description">
+    <div class="rsvp-closed-modal">
+      <p class="rsvp-closed-eyebrow">THE ROYAL SOIRÉE</p>
+      <span class="rsvp-closed-ornament" aria-hidden="true">XII</span>
+      <h2 id="rsvp-closed-title">RSVP Registration<br>Is Now Closed</h2>
+      <p id="rsvp-closed-description">Thank you for your interest in The Royal Soirée. We are no longer accepting new RSVPs for King Daryl's guest list.</p>
+      <button type="button" class="button button-primary rsvp-closed-dismiss" data-rsvp-closed-dismiss>View Event Details</button>
+    </div>
+  </div>
   <a class="skip-link" href="#main-content">Skip to event details</a>
 
   <header class="site-header" data-header>
@@ -28,7 +37,7 @@
       <a href="#details">Details</a>
       <a href="#honorees">Honorees</a>
       <a href="#attire">Attire</a>
-      <a class="nav-rsvp" href="#rsvp">RSVP Now</a>
+      <a class="nav-rsvp" href="#rsvp">RSVP Closed</a>
     </nav>
   </header>
   <div class="header-sentinel" data-header-sentinel aria-hidden="true"></div>
@@ -43,8 +52,8 @@
           <p class="hero-intro reveal reveal-delay-2">December 5, 2026 at Mardi Gras World, honoring Athena XII's Queen and King Select.</p>
 
           <div class="hero-actions reveal reveal-delay-3">
-            <a class="button button-primary" href="#rsvp">RSVP Now</a>
-            <a class="text-link" href="#details">View event details</a>
+            <a class="button button-primary" href="#details">View Event Details</a>
+            <a class="text-link" href="#rsvp">RSVP status</a>
           </div>
 
         </div>
@@ -57,15 +66,10 @@
       </div>
     </section>
 
-    <section class="deadline-band" aria-label="RSVP deadline">
-      <div class="deadline-inner">
-        <p>RSVP reopened until</p>
-        <strong>Friday, December 4, 2026 at 12:00 PM CST</strong>
-        <div class="countdown" data-countdown aria-label="Time remaining to RSVP">
-          <span><b data-days>00</b> days</span>
-          <span><b data-hours>00</b> hours</span>
-          <span><b data-minutes>00</b> minutes</span>
-        </div>
+    <section class="deadline-band" aria-label="RSVP registration status">
+      <div class="deadline-inner deadline-closed">
+        <p>RSVP Registration</p>
+        <strong>Closed as of Friday, December 4, 2026 at 12:00 PM CST</strong>
       </div>
     </section>
 
@@ -139,7 +143,7 @@
         <p class="section-kicker">Dress for the court</p>
         <h2 id="attire-title">All black<br>cocktail attire</h2>
         <p>Refined, polished, and entirely black. The dress code will be strictly enforced.</p>
-        <a class="button button-outline" href="#rsvp">RSVP Now</a>
+        <a class="button button-outline" href="#rsvp">RSVP Closed</a>
       </div>
     </section>
 
@@ -147,7 +151,7 @@
       <div class="final-rsvp-inner">
         <div class="rsvp-intro reveal">
           <h2 id="rsvp-title">King Daryl's<br>Guest RSVP</h2>
-          <p>This private response is for King Daryl's personal guest list. You may respond for yourself or for yourself and one guest.</p>
+          <p>RSVP registration for King Daryl's personal guest list is now closed. Thank you to everyone who responded.</p>
           <dl class="rsvp-summary" aria-label="RSVP details">
             <div>
               <dt>RSVP closes</dt>
@@ -160,73 +164,10 @@
           </dl>
         </div>
 
-        <div class="rsvp-form-panel reveal reveal-delay-1">
-          <div class="rsvp-success" data-rsvp-success hidden role="status" tabindex="-1">
-            <strong>Your RSVP has been received.</strong>
-            <span>Thank you. Your response was sent to King Daryl's guest list.</span>
-          </div>
-
-          <form class="rsvp-form" action="#rsvp" method="POST" data-rsvp-form data-endpoint="https://script.google.com/macros/s/AKfycbwFr0N4WEnKufazl1xnCZkVQfjyo3iXy15R-2Vl9izhYWv6d9d6pfFo0qAZ2oicN28d/exec">
-            <input class="form-honey" type="text" name="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-            <div class="form-field">
-              <label for="rsvp-name">Full name</label>
-              <input id="rsvp-name" type="text" name="name" autocomplete="name" required>
-            </div>
-
-            <div class="form-field">
-              <label for="rsvp-email">Email address</label>
-              <input id="rsvp-email" type="email" name="email" autocomplete="email" inputmode="email" required>
-            </div>
-
-            <fieldset class="form-field form-choice" data-attendance>
-              <legend>Will you attend The Royal Soirée?</legend>
-              <label>
-                <input type="radio" name="attendance" value="Yes, I will attend" required>
-                <span>Yes, I will attend</span>
-              </label>
-              <label>
-                <input type="radio" name="attendance" value="No, I am unable to attend" required>
-                <span>No, I am unable to attend</span>
-              </label>
-            </fieldset>
-
-            <div data-attending-fields hidden>
-              <fieldset class="form-field form-choice">
-                <legend>Who are you responding for?</legend>
-                <label>
-                  <input type="radio" name="party" value="Myself only" data-party-option>
-                  <span>Myself only</span>
-                </label>
-                <label>
-                  <input type="radio" name="party" value="Myself and one guest" data-party-option>
-                  <span>Myself and one guest</span>
-                </label>
-              </fieldset>
-
-              <div class="form-field" data-guest-field hidden>
-                <label for="guest-name">Guest's full name</label>
-                <input id="guest-name" type="text" name="guest" autocomplete="name" data-guest-name>
-              </div>
-
-              <div class="form-field">
-                <label for="guest-needs">Dietary restrictions or accessibility needs <span>Optional</span></label>
-                <textarea id="guest-needs" name="needs" rows="3"></textarea>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="guest-message">Message for King Daryl <span>Optional</span></label>
-              <textarea id="guest-message" name="message" rows="3"></textarea>
-            </div>
-
-            <p class="form-status" data-form-status aria-live="polite"></p>
-            <button class="button button-primary form-submit" type="submit" data-submit-rsvp>Send RSVP</button>
-          </form>
-
-          <noscript>
-            <p class="form-noscript">Please enable JavaScript to use the guest options in this RSVP form.</p>
-          </noscript>
+        <div class="rsvp-form-panel rsvp-closed-panel reveal reveal-delay-1">
+          <span class="rsvp-closed-label">REGISTRATION CLOSED</span>
+          <h3>RSVPs are no longer being accepted.</h3>
+          <p>The RSVP window for King Daryl's personal guest list has ended. We appreciate your interest and look forward to The Royal Soirée.</p>
         </div>
       </div>
     </section>
@@ -238,10 +179,10 @@
     <span>New Orleans, Louisiana</span>
   </footer>
 
-  <a class="mobile-rsvp" href="#rsvp" data-mobile-rsvp>RSVP Now</a>
+  <a class="mobile-rsvp" href="#rsvp" data-mobile-rsvp>RSVP Closed</a>
 
   <noscript>
-    <style>.reveal{opacity:1;transform:none}</style>
+    <style>.reveal{opacity:1;transform:none}.rsvp-closed-overlay{display:none!important}</style>
   </noscript>
 </body>
 </html>
